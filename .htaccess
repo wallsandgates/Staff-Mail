@@ -1,0 +1,29 @@
+Options -Indexes
+
+<Files "config.php">
+  Require all denied
+</Files>
+
+<Files "config.example.php">
+  Require all denied
+</Files>
+
+<Files "config.sample.php">
+  Require all denied
+</Files>
+
+<Files "schema.sql">
+  Require all denied
+</Files>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(includes|seed-data|src)/ - [F,L]
+  RewriteRule ^data/ - [F,L]
+
+  RewriteRule ^membership/?$ membership.php [L]
+  RewriteRule ^about/?$ about.php [L]
+  RewriteRule ^benefits/?$ benefits.php [L]
+  RewriteRule ^apply/?$ apply.php [L]
+  RewriteRule ^contact/?$ contact.php [L]
+</IfModule>
