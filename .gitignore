@@ -1,0 +1,10 @@
+# Local / runtime
+.DS_Store
+config.php
+config-1.php
+data/*.sqlite
+data/*.sqlite-*
+data/attachments/*
+!data/attachments/.gitkeep
+data/signatures/*
+!data/signatures/.gitkeep
