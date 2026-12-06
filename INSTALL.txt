@@ -1,0 +1,18 @@
+Walls and Gates Mail — shared hosting upload
+
+1. In cPanel, create a subdomain or a folder such as public_html/mail.
+2. Upload everything inside this php folder into that directory.
+3. Make the data folder writable (chmod 755 or 775) if you keep SQLite.
+4. Recommended on cPanel: create a MySQL database and user, then edit config.php:
+   - db_driver = mysql
+   - fill in the mysql host, database name, user, and password
+   - demo_mode = false
+   - admin_email = an existing mailbox
+   - imap_host and smtp_host = localhost (or mail.yourdomain.com)
+5. Open the site in a browser. The first visit creates the tables.
+6. When demo_mode is false, configure IMAP (imap_host, imap_port 993) and sign in
+   with the real webmail password. Sign out first if you were using demo mode.
+   Add other staff from Admin. Adding a person does not create a cPanel mailbox.
+
+The site only needs PHP with PDO and OpenSSL. It does not need Node.js
+or the PHP IMAP extension.
